@@ -29,4 +29,5 @@ Option C. The pipeline calls `scores(metrics)` and `threshold` and does not know
 
 - The web application does not change when the model changes.
 - The diagnosis of the PoC used the test projects, so a later result on the same projects can be slightly optimistic. The final check therefore uses GitBug-Java, which was not touched (PB-19).
-- Work on the model is limited to 14 hours and stops on 24 January 2027.
+- Until the gate exists (PB-09), the thin version keeps the PoC forest and the report calls it experimental.
+- Work on the model is limited to about 13 hours and stops on 24 January 2027.

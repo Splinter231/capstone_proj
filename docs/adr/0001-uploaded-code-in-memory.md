@@ -19,7 +19,7 @@ The first design unpacked the archive to a folder and deleted it after 24 hours.
 
 ## Decision
 
-Option B. Privacy and upload security are Must requirements; the code view is a Should requirement and is deferred.
+Option B. Privacy and upload security are Must requirements; the code view is a Could requirement and is deferred.
 
 ## Consequences
 

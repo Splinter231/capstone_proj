@@ -78,6 +78,15 @@ def test_at_02_upload_over_the_limit(client, monkeypatch):
     assert response.status_code == 400 and "50 MB" in response.text
 
 
+def test_at_02_archive_with_a_password(client):
+    content = bytearray(archive({"A.java": b"class A { void f() {} }"}))
+    # bit 0 of the flags marks an encrypted entry (local and central header)
+    content[content.index(b"PK\x03\x04") + 6] |= 1
+    content[content.index(b"PK\x01\x02") + 8] |= 1
+    response = send(client, "locked.zip", bytes(content))
+    assert response.status_code == 400 and "password" in response.text
+
+
 def test_at_02_archive_that_unpacks_to_too_much(client, monkeypatch):
     monkeypatch.setattr(loader, "MAX_UNPACKED", 1000)
     response = send(client, "bomb.zip", archive({"A.java": b" " * 100_000}))
@@ -106,12 +115,12 @@ def test_at_07_every_finding_has_a_location(model):
         assert 1 <= finding.start_line <= finding.end_line
 
 
-def test_at_15_names_are_escaped_in_the_report(client):
+def test_at_14_names_are_escaped_in_the_report(client):
     response = send(client, "<script>alert(1)</script>.java", library())
     assert "<script>alert(1)" not in response.text
 
 
-def test_at_15_analysis_opens_no_network_connection(model, monkeypatch):
+def test_at_14_analysis_opens_no_network_connection(model, monkeypatch):
     def refuse(*args, **kwargs):
         raise AssertionError("network connection during the analysis")
 
