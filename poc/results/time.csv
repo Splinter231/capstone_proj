@@ -1,0 +1,4 @@
+project,files,lines,methods,mean_seconds,seconds_per_10000_lines
+commons-csv/src/main,13,8077,321,0.07,0.09
+commons-codec/src/main,90,27637,1169,0.29,0.10
+commons-lang/src/main,264,108209,4531,0.87,0.08

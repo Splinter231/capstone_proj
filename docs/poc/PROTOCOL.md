@@ -51,4 +51,5 @@ Precision, recall and F1 per project, their mean and standard deviation; average
 
 ## 8. Changes after the first commit
 
-None.
+- 25 December 2026, before the first complete evaluation run: scores are computed with one thread. With several threads the last digits of a score differed between runs, which a test found. The model settings did not change.
+- 25 December 2026, after the results: `poc/diagnose.py` was added to explain why P2 was not met. It is exploratory and does not change the answers to P1–P4.
