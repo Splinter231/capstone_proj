@@ -5,7 +5,7 @@ Protocol: [PROTOCOL.md](PROTOCOL.md), committed before the experiment. Raw resul
 | ID | Criterion | Result | Met |
 | --- | --- | --- | --- |
 | P1 | At least 80% of the 854 active bugs give a defective method | 786 bugs (92.0%) | Yes |
-| P2 | Mean F1 of the forest higher than both baselines | forest 0.196, method size 0.241, all methods 0.147 | **No** |
+| P2 | Mean F1 of the forest higher than both baselines | forest 0.196, method size 0.240, all methods 0.147 | **No** |
 | P3 | At most 120 s for 10,000 lines, no GPU | 0.08–0.10 s (metrics and scores, no explanations) | Yes |
 | P4 | Two runs give identical files | Identical SHA-256 of `per_project.csv` and `summary.json` | Yes |
 
@@ -21,8 +21,8 @@ Mean over the 16 test projects (forest: mean over 5 seeds):
 
 | Approach | Precision | Recall | F1 | Average precision | ROC AUC | Bugs found | False positives per project |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Random forest | 0.162 | 0.322 | 0.196 | 0.170 | 0.667 | 44.3% | 203 |
-| Method size | 0.244 | 0.362 | 0.241 | 0.223 | 0.705 | 46.3% | 145 |
+| Random forest | 0.162 | 0.322 | 0.196 | 0.170 | 0.667 | 44.2% | 203 |
+| Method size | 0.244 | 0.362 | 0.240 | 0.223 | 0.705 | 46.3% | 145 |
 | All methods | 0.080 | 1.000 | 0.147 | 0.080 | 0.500 | 100% | 1,138 |
 
 The forest is better than the size rule in 2 of 16 projects. Mean difference in F1: −0.045, 95% bootstrap interval −0.073 to −0.015, Wilcoxon p = 0.013.

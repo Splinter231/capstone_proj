@@ -5,7 +5,7 @@
 
 ## Issue
 
-In the PoC the random forest on 15 metrics had a mean F1 of 0.196, the rule "report long methods" 0.241 (`docs/poc/RESULTS.md`). What gives the score in the report, and how is the next model chosen without using the test projects?
+In the PoC the random forest on 15 metrics had a mean F1 of 0.196, the rule "report long methods" 0.240 (`docs/poc/RESULTS.md`). What gives the score in the report, and how is the next model chosen without using the test projects?
 
 ## Options
 
