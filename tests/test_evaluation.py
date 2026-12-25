@@ -1,7 +1,6 @@
 """Tests of the evaluation: thresholds, metrics and no leakage between projects."""
 
 import numpy as np
-import pytest
 
 from defect_detection.metrics import METRIC_NAMES
 from defect_detection.model import best_threshold
@@ -56,9 +55,9 @@ def test_test_methods_seen_in_training_are_removed(monkeypatch):
 
 
 def test_forest_gives_the_same_scores_for_the_same_seed():
-    from defect_detection.model import new_forest
+    from defect_detection.model import fit_forest
 
     rng = np.random.default_rng(2)
     x, y = rng.random((60, 4)), np.arange(60) % 2
-    first, second = (new_forest(3).fit(x, y).predict_proba(x) for _ in range(2))
-    assert first == pytest.approx(second, abs=0)
+    first, second = (fit_forest(x, y, 3).predict_proba(x) for _ in range(2))
+    assert (first == second).all()
