@@ -1,0 +1,11 @@
+digraph context { graph [fontname="Liberation Sans",fontsize=11,nodesep=0.45,ranksep=0.55]; node [fontname="Liberation Sans",fontsize=10,shape=box,style="filled",fillcolor=white,margin="0.14,0.09"]; edge [fontname="Liberation Sans",fontsize=9]; rankdir=LR;
+ dev [label="Java developer\n[person]\nchecks a project before review",shape=box,style="rounded,filled",fillcolor="#eeeeee"];
+ rev [label="Reviewer, team lead,\nteacher or student\n[person]",style="rounded,filled",fillcolor="#eeeeee"];
+ maint [label="Maintainer (author)\n[person]\ntrains and evaluates",style="rounded,filled",fillcolor="#eeeeee"];
+ sys [label="Java Defect Detection\n[software system]\nfinds and explains likely defects\nin Java methods",penwidth=2.2];
+ d4j [label="Defects4J and project\nrepositories on GitHub\n[external]",style="filled,dashed"];
+ tools [label="SpotBugs, PMD\n[external tools]\nbaselines",style="filled,dashed"];
+ dev -> sys [label="uploads .java or ZIP,\nreads the report"]; rev -> sys [label="reads the report"];
+ maint -> sys [label="runs offline scripts"];
+ sys -> d4j [label="offline only:\npatches, fixed files"]; sys -> tools [label="offline only:\nruns on the same data",style=dashed];
+}

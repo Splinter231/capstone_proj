@@ -1,0 +1,15 @@
+digraph component { graph [fontname="Liberation Sans",fontsize=11,nodesep=0.45,ranksep=0.55]; node [fontname="Liberation Sans",fontsize=10,shape=box,style="filled",fillcolor=white,margin="0.14,0.09"]; edge [fontname="Liberation Sans",fontsize=9]; rankdir=TB; nodesep=0.3; ranksep=0.42;
+ subgraph cluster_web { label="Web application (one Python process)"; penwidth=1.6;
+  api [label="Web interface\n[web.py, templates]\nroutes and pages"];
+  loader [label="Upload loader\n[loader.py]\nlimits, ZIP in memory"];
+  pipe [label="Analysis pipeline\n[pipeline.py]\nanalyse(files, scorer)",penwidth=2.2];
+  parser [label="Java parser\n[java_parser.py]"]; metrics [label="Metrics\n[metrics.py]"];
+  rules [label="Rule checks\nnull, resource\n(PB-06, PB-07)",style="filled,dashed"];
+  scorer [label="Scorer\n[model.py]\nscores(), threshold"];
+  expl [label="Explainer\nSHAP, 3 factors\n(PB-10)",style="filled,dashed"];
+  jobs [label="Job manager\n(PB-12)",style="filled,dashed"]; store [label="Storage\n(PB-12)",style="filled,dashed"]; }
+ subgraph cluster_off { label="Offline"; style=dotted; lab [label="Labelling\n[labelling.py]"]; poc [label="Dataset, evaluation,\ntraining [poc/]"]; }
+ api -> loader; api -> pipe [label="Report"]; api -> jobs [style=dashed]; jobs -> pipe [style=dashed]; jobs -> store [style=dashed];
+ pipe -> parser; pipe -> metrics; pipe -> rules [style=dashed]; pipe -> scorer; pipe -> expl [style=dashed];
+ poc -> lab; lab -> parser; poc -> metrics; poc -> scorer;
+}

@@ -20,7 +20,7 @@ dependencies = [
 ]
 
 [tool.setuptools.package-data]
-defect_detection = ["templates/*.html", "models/*"]
+defect_detection = ["templates/*.html"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src", "."]

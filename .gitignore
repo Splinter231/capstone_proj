@@ -22,9 +22,11 @@ build/
 *.key
 
 # Large data and models
-data/raw/
+data/raw
+.coverage
 *.pkl
 *.joblib
+models/
 
 # OS
 .DS_Store

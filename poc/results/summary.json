@@ -1,0 +1,73 @@
+{
+  "projects": 16,
+  "methods": 19554,
+  "defective": 1347,
+  "mean_over_projects": {
+    "all methods": {
+      "precision": 0.0804,
+      "recall": 1.0,
+      "f1": 0.1466,
+      "average_precision": 0.0804,
+      "roc_auc": 0.5,
+      "bugs_found": 1.0,
+      "false_positives": 1137.9375
+    },
+    "method size": {
+      "precision": 0.2436,
+      "recall": 0.3622,
+      "f1": 0.2405,
+      "average_precision": 0.2228,
+      "roc_auc": 0.7048,
+      "bugs_found": 0.4628,
+      "false_positives": 145.1875
+    },
+    "random forest": {
+      "precision": 0.1617,
+      "recall": 0.3224,
+      "f1": 0.1956,
+      "average_precision": 0.1695,
+      "roc_auc": 0.6671,
+      "bugs_found": 0.4425,
+      "false_positives": 203.425
+    }
+  },
+  "sd_over_projects": {
+    "all methods": {
+      "precision": 0.0384,
+      "recall": 0.0,
+      "f1": 0.0636,
+      "average_precision": 0.0384,
+      "roc_auc": 0.0,
+      "bugs_found": 0.0,
+      "false_positives": 1232.0205
+    },
+    "method size": {
+      "precision": 0.2127,
+      "recall": 0.1415,
+      "f1": 0.08,
+      "average_precision": 0.0618,
+      "roc_auc": 0.0677,
+      "bugs_found": 0.1597,
+      "false_positives": 180.4894
+    },
+    "random forest": {
+      "precision": 0.0701,
+      "recall": 0.1057,
+      "f1": 0.0558,
+      "average_precision": 0.0643,
+      "roc_auc": 0.0425,
+      "bugs_found": 0.1424,
+      "false_positives": 252.9559
+    }
+  },
+  "f1_forest_minus_size": {
+    "mean": -0.0449,
+    "bootstrap_95": [
+      -0.0734,
+      -0.0149
+    ],
+    "wilcoxon_p": 0.0131,
+    "projects_better": 2
+  },
+  "p2_met": false
+}

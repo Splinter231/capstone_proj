@@ -1,0 +1,15 @@
+digraph container { graph [fontname="Liberation Sans",fontsize=11,nodesep=0.45,ranksep=0.55]; node [fontname="Liberation Sans",fontsize=10,shape=box,style="filled",fillcolor=white,margin="0.14,0.09"]; edge [fontname="Liberation Sans",fontsize=9]; rankdir=TB; compound=true;
+ dev [label="Java developer\n[person]",style="rounded,filled",fillcolor="#eeeeee"];
+ subgraph cluster_pc { label="User's computer (trust boundary: no connection leaves it during an analysis)"; labelloc=b; style=dashed; penwidth=1.6;
+  br [label="Web browser\n[container]\nupload page, report page"];
+  web [label="Web application\n[container: Python process, FastAPI + Jinja2]\nlistens on 127.0.0.1:8000\nupload checks, analysis, report",penwidth=2.2];
+  db [label="Findings database\n[container: SQLite file]\njobs, files, findings",shape=cylinder,style="filled,dashed"];
+  model [label="Scorer file\n[artifact: forest.joblib]\nforest and threshold",shape=note];
+ }
+ subgraph cluster_off { label="Offline tools of the maintainer (network allowed)"; style=dotted;
+  build [label="build_dataset\n[script]"]; ev [label="evaluate, diagnose\n[scripts]"]; tr [label="train_model\n[script]"];
+  data [label="Dataset\n[methods.csv.gz]\nmetrics and labels, no code",shape=note]; }
+ gh [label="GitHub: Defects4J,\n16 project repositories",style="filled,dashed"];
+ dev -> br; br -> web [label="HTTP, multipart form"]; web -> db [label="SQL (PB-12)",style=dashed]; web -> model [label="loads once"];
+ build -> gh [label="git over HTTPS"]; build -> data; data -> ev; data -> tr; tr -> model [label="writes"];
+}

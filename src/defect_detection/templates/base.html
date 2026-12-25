@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Java Defect Detection{% endblock %}</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:1100px;margin:32px auto;padding:0 16px;color:#1b1b1b}
+table{border-collapse:collapse;width:100%}
+th,td{border-bottom:1px solid #ccc;padding:8px;text-align:left;vertical-align:top}
+td.number{text-align:right;font-variant-numeric:tabular-nums}
+code{overflow-wrap:anywhere}
+.error{border-left:4px solid #b00020;padding:8px 12px;background:#fdecef}
+.note{color:#555}
+tr.reported td:first-child{font-weight:700}
+</style>
+</head>
+<body>
+{% block body %}{% endblock %}
+</body>
+</html>
