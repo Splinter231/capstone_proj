@@ -1,0 +1,26 @@
+sequenceDiagram
+    actor D as Java developer
+    participant W as Web interface
+    participant L as Upload loader
+    participant P as Pipeline
+    participant R as Rule checks
+    participant S as Scorer
+    participant E as Explainer
+    D->>W: POST /analyses (file)
+    W->>L: load_upload(name, content)
+    alt file is too large, damaged or has no Java code
+        L-->>W: BadUpload(message)
+        W-->>D: 400, upload page with the message
+    else file is accepted
+        L-->>W: {path: source}
+        W->>P: analyse(files, scorer)
+        P->>P: parse files, compute metrics
+        P->>R: check(method) [week 5]
+        R-->>P: category or nothing
+        P->>S: scores(metrics)
+        S-->>P: one score per method
+        P->>E: explain(reported methods) [week 5]
+        E-->>P: three factors per method
+        P-->>W: Report, highest score first
+        W-->>D: 200, report page
+    end

@@ -1,6 +1,6 @@
 # ADR-002: Run the analysis as a background task in the web process
 
-- **Status:** accepted, 25 December 2026; planned for week 6 (the thin version still analyses inside the request)
+- **Status:** accepted, 25 December 2026; planned for week 9 (until then the analysis runs inside the request)
 - **Requirements:** FR-12 (status), NFR-01 (time), NFR-06, NFR-10 (one command)
 
 ## Issue
@@ -27,6 +27,7 @@ Option B. One user on one computer does not need a queue, and one command must s
 
 ## Consequences
 
+- The PoC timing shows that the status page is not urgent, so rule checks and explanations are built first.
 - A job row is written before the task starts. At start-up, jobs that are still "queued" or "running" are set to "failed".
 - The pipeline (`analyse`) knows nothing about jobs or HTTP, so a worker can call it later without changes.
 - If explanations make an analysis longer than 2 minutes, only the reported methods are explained.

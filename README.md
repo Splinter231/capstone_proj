@@ -51,5 +51,6 @@ python -m poc.build_dataset --work data/raw --output my_data
 | `poc/` | Dataset, evaluation, diagnosis, training, results |
 | `docs/poc/` | PoC protocol (written first) and results |
 | `docs/adr/` | Architecture decision records |
+| `docs/architecture/` | C4 views, core scenario, data model |
 | `docs/status.md` | What works now and what is missing |
 | `tests/` | Automated tests; `test_at_NN_…` are acceptance tests AT-NN of the specification |
