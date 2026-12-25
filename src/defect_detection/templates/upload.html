@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Java Defect Detection</h1>
+<p>Upload a <code>.java</code> file or a <code>.zip</code> archive of a Java project (up to 50 MB). The code stays on this computer.</p>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+<form action="/analyses" method="post" enctype="multipart/form-data">
+  <label for="file">Java file or project</label>
+  <input id="file" type="file" name="file" accept=".java,.zip" required>
+  <button type="submit">Analyse</button>
+</form>
+{% endblock %}

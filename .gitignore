@@ -26,6 +26,7 @@ data/raw
 .coverage
 *.pkl
 *.joblib
+models/
 
 # OS
 .DS_Store

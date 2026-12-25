@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Report: {{ name }}{% endblock %}
+{% block body %}
+<h1>Report: {{ name }}</h1>
+<p>{{ report.files }} files, {{ report.lines }} lines, {{ report.findings|length }} methods.
+{{ report.findings|selectattr("reported")|list|length }} methods have a score of at least {{ "%.2f"|format(threshold) }} and are worth a review first.</p>
+<p class="note">A score shows how similar the method is to methods that were changed by bug fixes. It does not prove that there is a bug.</p>
+{% if report.files_with_errors %}
+<p class="error">Files with syntax errors (analysed only in part): {{ report.files_with_errors|join(", ") }}</p>
+{% endif %}
+{% if shown %}
+<table>
+<thead><tr><th>Score</th><th>Method</th><th>Location</th><th>Lines of code</th><th>Complexity</th></tr></thead>
+<tbody>
+{% for f in shown %}
+<tr{% if f.reported %} class="reported"{% endif %}>
+<td class="number">{{ "%.2f"|format(f.score) }}</td>
+<td><code>{{ f.class_name }}.{{ f.method }}</code></td>
+<td>{{ f.file }}, lines {{ f.start_line }}–{{ f.end_line }}</td>
+<td class="number">{{ f.metrics.loc }}</td>
+<td class="number">{{ f.metrics.cyclomatic_complexity }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% if report.findings|length > shown|length %}<p class="note">The first {{ shown|length }} methods are shown.</p>{% endif %}
+{% else %}<p>No methods with a body were found.</p>{% endif %}
+<p><a href="/">New analysis</a></p>
+{% endblock %}
