@@ -23,7 +23,8 @@ from defect_detection.pipeline import analyse
 MODEL_FILE = Path(os.environ.get("DEFECT_MODEL", "models/forest.joblib"))
 SHOWN = 100
 
-app = FastAPI(title="Java Defect Detection")
+# The built-in API pages load scripts from another site, so they are off (NFR-05)
+app = FastAPI(title="Java Defect Detection", docs_url=None, redoc_url=None)
 templates = Jinja2Templates(directory=Path(__file__).parent / "templates")
 
 
