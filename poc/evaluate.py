@@ -1,7 +1,7 @@
 """Leave-one-project-out evaluation of the forest and the simple baselines.
 
 Usage:
-    python poc/evaluate.py --data poc/data --output poc/results
+    python -m poc.evaluate --data poc/data --output poc/results
 
 Writes per_project.csv and summary.json. See docs/poc/PROTOCOL.md.
 """

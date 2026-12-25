@@ -1,7 +1,7 @@
 """Train the model of the web application on all projects of the dataset.
 
 Usage:
-    python poc/train_model.py --data poc/data --output models/forest.joblib
+    python -m poc.train_model --data poc/data --output models/forest.joblib
 """
 
 import argparse

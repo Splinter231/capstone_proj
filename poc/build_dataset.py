@@ -1,7 +1,7 @@
 """Build the labelled dataset of Java methods from Defects4J.
 
 Usage:
-    python poc/build_dataset.py --work data/raw --output poc/data
+    python -m poc.build_dataset --work data/raw --output poc/data
 
 Downloads the Defects4J metadata and the public Git history of every
 project (about 500 MB), labels the methods of the files changed by each

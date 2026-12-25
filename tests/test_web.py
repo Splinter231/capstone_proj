@@ -122,4 +122,4 @@ def test_at_15_analysis_opens_no_network_connection(model, monkeypatch):
 def test_missing_model_gives_a_message(monkeypatch):
     monkeypatch.setattr(web, "get_model", lambda: None)
     response = send(TestClient(web.app), "Library.java", library())
-    assert response.status_code == 503 and "train_model.py" in response.text
+    assert response.status_code == 503 and "poc.train_model" in response.text

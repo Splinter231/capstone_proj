@@ -24,7 +24,7 @@ python -m pytest                 # all tests, about 5 seconds
 ## Run the web application
 
 ```
-python poc/train_model.py        # writes models/forest.joblib, about 10 seconds
+python -m poc.train_model        # writes models/forest.joblib, about 10 seconds
 python -m defect_detection.web   # open http://127.0.0.1:8000
 ```
 
@@ -33,14 +33,14 @@ Upload a `.java` file or a ZIP archive with a Java project. The server listens o
 ## Reproduce the proof of concept
 
 ```
-python poc/evaluate.py --output my_results    # about 8 minutes on 2 CPU cores
-python poc/diagnose.py --output my_results/diagnosis.csv
+python -m poc.evaluate --output my_results    # about 8 minutes on 2 CPU cores
+python -m poc.diagnose --output my_results/diagnosis.csv
 ```
 
 `my_results/per_project.csv` and `summary.json` should be the same as in `poc/results/`. The dataset (`poc/data/`) is part of the repository and holds only metrics, names and labels, no source code. To build it again (needs `git` and `patch`, downloads about 500 MB):
 
 ```
-python poc/build_dataset.py --work data/raw --output my_data
+python -m poc.build_dataset --work data/raw --output my_data
 ```
 
 ## Contents

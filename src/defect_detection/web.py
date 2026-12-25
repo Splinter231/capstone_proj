@@ -47,7 +47,7 @@ def index(request: Request) -> HTMLResponse:
 def create_analysis(request: Request, file: UploadFile) -> HTMLResponse:
     model = get_model()
     if model is None:
-        return upload_page(request, "The model is missing. Run: python poc/train_model.py", 503)
+        return upload_page(request, "The model is missing. Run: python -m poc.train_model", 503)
     try:
         files = load_upload(file.filename or "", file.file.read(MAX_UPLOAD + 1))
     except BadUpload as error:

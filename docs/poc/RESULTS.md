@@ -11,7 +11,7 @@ Protocol: [PROTOCOL.md](PROTOCOL.md), committed before the experiment. Raw resul
 
 ## Data
 
-16 projects, 828 bugs, 36,546 records of methods, 19,625 after merging copies (1,350 defective). Of the 828 bugs, 786 are labelled, 31 change no existing method, and for 11 the source file or the patch could not be used. JFreeChart is missing (26 bugs).
+16 projects, 828 bugs, 36,546 records of methods, 19,625 after merging copies (1,347 defective). Of the 828 bugs, 786 are labelled, 31 change no existing method, and for 11 the source file or the patch could not be used. JFreeChart is missing (26 bugs).
 
 Check of the labels: all 1,351 defective records lie in classes that Defects4J lists as modified for the same bug.
 

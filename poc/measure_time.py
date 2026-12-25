@@ -1,7 +1,7 @@
 """Analysis time on real projects (criterion P3): mean of three runs.
 
 Usage:
-    python poc/measure_time.py path/to/project [more projects]
+    python -m poc.measure_time path/to/project [more projects]
 """
 
 import sys

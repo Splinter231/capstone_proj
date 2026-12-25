@@ -7,7 +7,7 @@ ROC AUC, which need no threshold. The numbers explain the result; they are
 not used to choose a final model, because they come from the test projects.
 
 Usage:
-    python poc/diagnose.py --data poc/data --output poc/results/diagnosis.csv
+    python -m poc.diagnose --data poc/data --output poc/results/diagnosis.csv
 """
 
 import argparse
